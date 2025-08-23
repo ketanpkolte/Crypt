@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "dgSpecHash": "TNk74r9F3a8=",
+  "success": true,
+  "projectFilePath": "c:\\Users\\PC\\Desktop\\Crypt\\Crypt\\Crypt.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.0-preview.6.25358.103\\microsoft.aspnetcore.openapi.10.0.0-preview.6.25358.103.nupkg.sha512",
+    "C:\\Users\\PC\\.nuget\\packages\\microsoft.openapi\\2.0.0-preview.29\\microsoft.openapi.2.0.0-preview.29.nupkg.sha512",
+    "C:\\Users\\PC\\.nuget\\packages\\portable.bouncycastle\\1.7.0\\portable.bouncycastle.1.7.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "Package 'Portable.BouncyCastle 1.7.0' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net10.0'. This package may not be fully compatible with your project.",
+      "projectPath": "c:\\Users\\PC\\Desktop\\Crypt\\Crypt\\Crypt.csproj",
+      "warningLevel": 1,
+      "filePath": "c:\\Users\\PC\\Desktop\\Crypt\\Crypt\\Crypt.csproj",
+      "libraryId": "Portable.BouncyCastle",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
+}

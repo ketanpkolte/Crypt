@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RSA Encryption Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/jsencrypt/bin/jsencrypt.min.js"></script>
+</head>
+<body>
+    <h2>RSA Encryption Demo (Frontend)</h2>
+
+    <label for="message">Enter Message:</label><br>
+    <input type="text" id="message" value="Hello from Frontend!" style="width:300px;">
+    <br><br>
+
+    <button onclick="encryptMessage()">Encrypt</button>
+
+    <h3>Encrypted (Base64):</h3>
+    <textarea id="encrypted" rows="6" cols="60"></textarea>
+
+    <script>
+        // Replace this with your actual public.pem content
+        const publicKey = `
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiT8/NPHyXYmTNnmRsL7q
+RZXaFcqcOmQZPYsbUS8b6/fay/w33rsgOx6ma23+WKmVDuFJrsEDQs79mGnqtZRp
+zfVPGkTxEhDCY4Mds26mNfZ++3UGgxqD7L7QLqolwlpmgAH3+a/0Tq0p/+wWn1AM
+FGCBNRmGI4DtZDFPzjeNc7vrbPClfrnEEEPPrCkgQqT7P3eIqdnlv+Lx6eItiR0M
+AXGBsrYFKeZufvOoDmt2mwMQLc3xSXMzsLaH+bydASZ/uUk56n91J5In+awph5DL
+KOK+bFQe741EyEzL7rtaHECeLaIgD6oVdYOaAD56C3Vi9YxM/B8zyk/4ojbz0vH0
+1wIDAQAB
+-----END PUBLIC KEY-----`;
+
+        function encryptMessage() {
+            const plainText = document.getElementById("message").value;
+
+            const encrypt = new JSEncrypt();
+            encrypt.setPublicKey(publicKey);
+
+            const encrypted = encrypt.encrypt(plainText);
+
+            if (!encrypted) {
+                alert("Encryption failed. Check your public key.");
+                return;
+            }
+
+            document.getElementById("encrypted").value = encrypted;
+        }
+    </script>
+</body>
+</html>
