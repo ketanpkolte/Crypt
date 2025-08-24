@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AES-256-CBC Encryption/Decryption</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <h2>AES-256-CBC Encryption / Decryption</h2>
+
+    <label>Text: </label>
+    <input type="text" id="text" value="Hello Bouncy Castle AES-256-CBC!"><br><br>
+
+    <label>Key (32 chars): </label>
+    <input type="text" id="key" value=""><br><br>
+
+    <label>IV (16 chars): </label>
+    <input type="text" id="iv" value=""><br><br>
+
+    <button onclick="encryptText()">Encrypt</button>
+    <button onclick="decryptText()">Decrypt</button>
+
+    <h3>Encrypted (Base64):</h3>
+    <textarea id="encrypted" rows="3" cols="60"></textarea>
+
+    <h3>Decrypted:</h3>
+    <textarea id="decrypted" rows="3" cols="60"></textarea>
+
+    <script>
+        function encryptText() {
+            const text = document.getElementById("text").value;
+            const key = CryptoJS.enc.Utf8.parse(document.getElementById("key").value);
+            const iv = CryptoJS.enc.Utf8.parse(document.getElementById("iv").value);
+			
+// Generate 256-bit (32-byte) random key
+const rankey = CryptoJS.lib.WordArray.random(32);
+// Generate 128-bit (16-byte) random IV
+const raniv = CryptoJS.lib.WordArray.random(16);
+console.log("Key (Base64):", rankey.toString(CryptoJS.enc.Base64));
+console.log("IV  (Base64):", raniv.toString(CryptoJS.enc.Base64));
+  
+            const encrypted = CryptoJS.AES.encrypt(text, rankey, { 
+                iv: raniv,
+                mode: CryptoJS.mode.CBC,
+                padding: CryptoJS.pad.Pkcs7
+            });
+
+            //document.getElementById("encrypted").value = encrypted.toString(); // Base64
+			// Get raw Base64 ciphertext (compatible with C#)
+			const cipher = encrypted.ciphertext.toString(CryptoJS.enc.Base64);
+			document.getElementById("encrypted").value = cipher;
+			
+const payload = {
+  data: cipher,
+  sessionKey: rankey.toString(CryptoJS.enc.Base64),
+  nonce: raniv.toString(CryptoJS.enc.Base64)
+};
+
+console.log(JSON.stringify(payload, null, 2));
+        }
+
+        function decryptText() {
+            const encrypted = document.getElementById("text").value;
+            const key = CryptoJS.enc.Utf8.parse(document.getElementById("key").value);
+            const iv = CryptoJS.enc.Utf8.parse(document.getElementById("iv").value);
+
+            const decrypted = CryptoJS.AES.decrypt(encrypted, key, {
+                iv: iv,
+                mode: CryptoJS.mode.CBC,
+                padding: CryptoJS.pad.Pkcs7
+            });
+
+            document.getElementById("decrypted").value = decrypted.toString(CryptoJS.enc.Utf8);
+        }
+    </script>
+</body>
+</html>

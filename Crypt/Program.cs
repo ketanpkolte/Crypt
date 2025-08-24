@@ -22,7 +22,7 @@ app.MapGet("/weatherforecast", (string data) =>
     //GenRsa.xyz();
     try
     {
-        GenRsa.pqr(data);
+        GenRsa.Start(data);
     } catch (Exception ex) {
         Console.WriteLine("Exception: " + ex.Message + "\n"+ ex.StackTrace);
     }
@@ -45,8 +45,31 @@ app.MapPost("/decrypt", (Request request) =>
     string q = "";
     try
     {
-        if(Base64Validator.IsValidBase64(request.Data))
-            q = GenRsa.pqr(request.Data);
+        if (Base64Validator.IsValidBase64(request.Data))
+            q = GenRsa.Start(request.Data);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("Exception: " + ex.Message + "\n" + ex.StackTrace);
+    }
+    return Results.Ok($"Received request: {q}");
+});
+
+app.MapPost("/aes-decrypt", (Request request) =>
+{
+    string q = "";
+    try
+    {
+        // if (Base64Validator.IsValidBase64(request.Data))
+
+        // GenRsa.AesCB();
+            string SessionKey = GenRsa.Start(request.SessionKey);
+
+            q = GenRsa.AesStart(
+                request.Data
+                , SessionKey
+                , request.Nonce
+            ); 
     }
     catch (Exception ex)
     {
@@ -65,4 +88,6 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 public class Request
 {
     public string Data { get; set; } = "";
+    public string SessionKey { get; set; } = "";
+    public string Nonce { get; set; } = "";
 }
