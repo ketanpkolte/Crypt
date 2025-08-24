@@ -42,9 +42,47 @@ KOK+bFQe741EyEzL7rtaHECeLaIgD6oVdYOaAD56C3Vi9YxM/B8zyk/4ojbz0vH0
                 alert("Encryption failed. Check your public key.");
                 return;
             }
-
-            document.getElementById("encrypted").value = encrypted;
+			// working but commented for sha 256
+            <!-- document.getElementById("encrypted").value = encrypted; -->
+			const encrypted256 = encryptRSAOAEP(plainText, publicKey)
+            document.getElementById("encrypted").value = encrypted256;
         }
+		
+		function encryptRSAOAEP(plainText, publicKeyPem) {
+			// Convert PEM to ArrayBuffer
+			const pemHeader = "-----BEGIN PUBLIC KEY-----";
+			const pemFooter = "-----END PUBLIC KEY-----";
+			const pemContents = publicKeyPem
+				.replace(pemHeader, "")
+				.replace(pemFooter, "")
+				.replace(/\s+/g, '');
+			const binaryDer = Uint8Array.from(atob(pemContents), c => c.charCodeAt(0));
+
+			// Import the public key
+			const key = crypto.subtle.importKey(
+				"spki",
+				binaryDer.buffer,
+				{
+					name: "RSA-OAEP",
+					hash: "SHA-256"
+				},
+				false,
+				["encrypt"]
+			);
+
+			// Encode the plaintext
+			const encoded = new TextEncoder().encode(plainText);
+
+			// Encrypt
+			const encrypted = crypto.subtle.encrypt(
+				{ name: "RSA-OAEP" },
+				key,
+				encoded
+			);
+
+			// Convert to base64
+			return btoa(String.fromCharCode(...new Uint8Array(encrypted)));
+		}
     </script>
 </body>
 </html>

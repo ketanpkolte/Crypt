@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Crypt")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80bffef53ea7c002b767426867339db1e7345c30")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ab6a6295ac6e72933fba1a161a2603e90e9ad322")]
 [assembly: System.Reflection.AssemblyProductAttribute("Crypt")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Crypt")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
